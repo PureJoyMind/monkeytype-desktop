@@ -1,0 +1,15 @@
+{
+  "extends": "@monkeytype/typescript-config/base.json",
+  "compilerOptions": {
+    "moduleResolution": "Bundler",
+    "module": "ESNext",
+    "target": "ES2022",
+    "lib": ["ESNext"],
+    "types": ["node"],
+    "noEmit": true,
+    // upstream backend files imported directly (utils/pb.ts) need this, same as backend/tsconfig.json
+    "noImplicitAny": false
+  },
+  "include": ["src", "__tests__", "vitest.config.ts"],
+  "exclude": ["node_modules"]
+}

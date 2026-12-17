@@ -1,0 +1,134 @@
+[
+  {
+    "local": "src/ported/result.ts",
+    "upstream": "backend/src/utils/result.ts",
+    "symbols": ["buildDbResult"]
+  },
+  {
+    "local": "src/ported/result.ts",
+    "upstream": "backend/src/api/controllers/result.ts",
+    "symbols": ["calculateXp", "getKeyStats", "roundKeyStats"]
+  },
+  {
+    "local": "src/handlers/results.ts",
+    "upstream": "backend/src/api/controllers/result.ts",
+    "symbols": [
+      "getResults",
+      "getResultById",
+      "getLastResult",
+      "updateTags",
+      "addResult",
+      "validateCompletedEvent",
+      "updateTypingStats"
+    ]
+  },
+  {
+    "local": "src/ported/user.ts",
+    "upstream": "backend/src/dal/user.ts",
+    "symbols": [
+      "resetUser",
+      "clearPb",
+      "addResultFilterPreset",
+      "removeResultFilterPreset",
+      "addTag",
+      "editTag",
+      "removeTag",
+      "removeTagPb",
+      "updateLbMemory",
+      "checkIfPb",
+      "checkIfTagPb",
+      "updateTypingStats",
+      "incrementXp",
+      "incrementTestActivity",
+      "addTheme",
+      "removeTheme",
+      "editTheme",
+      "addFavoriteQuote",
+      "removeFavoriteQuote",
+      "updateStreak",
+      "setStreakHourOffset"
+    ]
+  },
+  {
+    "local": "src/ported/user.ts",
+    "upstream": "backend/src/api/controllers/user.ts",
+    "symbols": ["generateCurrentTestActivity"]
+  },
+  {
+    "local": "src/handlers/users.ts",
+    "upstream": "backend/src/api/controllers/user.ts",
+    "symbols": [
+      "getUser",
+      "resetUser",
+      "updateName",
+      "clearPb",
+      "optOutOfLeaderboards",
+      "addResultFilterPreset",
+      "removeResultFilterPreset",
+      "addTag",
+      "editTag",
+      "removeTag",
+      "clearTagPb",
+      "getTags",
+      "updateLbMemory",
+      "getCustomThemes",
+      "addCustomTheme",
+      "removeCustomTheme",
+      "editCustomTheme",
+      "getPersonalBests",
+      "getStats",
+      "getFavoriteQuotes",
+      "addFavoriteQuote",
+      "removeFavoriteQuote",
+      "getProfile",
+      "updateProfile",
+      "setStreakHourOffset",
+      "getTestActivity",
+      "getCurrentTestActivity",
+      "getStreak"
+    ]
+  },
+  {
+    "local": "src/handlers/configs.ts",
+    "upstream": "backend/src/api/controllers/config.ts",
+    "symbols": ["getConfig", "saveConfig", "deleteConfig"]
+  },
+  {
+    "local": "src/handlers/configs.ts",
+    "upstream": "backend/src/dal/config.ts",
+    "symbols": ["saveConfig", "configLegacyProperties"]
+  },
+  {
+    "local": "src/handlers/configs.ts",
+    "upstream": "backend/src/api/controllers/preset.ts",
+    "symbols": ["getPresets", "addPreset", "editPreset", "removePreset"]
+  },
+  {
+    "local": "src/handlers/configs.ts",
+    "upstream": "backend/src/dal/preset.ts",
+    "symbols": ["addPreset", "editPreset", "removePreset", "MAX_PRESETS"]
+  },
+  {
+    "local": "src/configuration.ts",
+    "upstream": "backend/src/constants/base-configuration.ts",
+    "symbols": ["BASE_CONFIGURATION (shape and values of the xp section)"]
+  },
+  {
+    "local": "src/ported/user.ts",
+    "upstream": "backend/src/utils/pb.ts",
+    "symbols": ["canFunboxGetPb", "checkAndUpdatePb", "LbPersonalBests"],
+    "import": true
+  },
+  {
+    "local": "src/user.ts",
+    "upstream": "backend/src/utils/pb.ts",
+    "symbols": ["LbPersonalBests"],
+    "import": true
+  },
+  {
+    "local": "src/handlers/results.ts",
+    "upstream": "backend/src/utils/validation.ts",
+    "symbols": ["isTestTooShort"],
+    "import": true
+  }
+]
