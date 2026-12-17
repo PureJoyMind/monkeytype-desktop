@@ -28,6 +28,16 @@ Builds are **not code signed**, so the OS will warn on first launch:
   `xattr -dr com.apple.quarantine "/Applications/Monkeytype Desktop.app"`.
 - **AppImage**: `chmod +x Monkeytype*.AppImage` and run it.
 
+## Updates
+
+A few seconds after every launch the app checks this repository's latest
+published GitHub release (`latest.json`) in the background. Failures and "no
+update" are silent. If a newer version exists, a dialog offers **Update now** or
+**Later**; updating downloads the signed installer (progress in the window
+title) and asks whether to restart. Windows, macOS and AppImage installs update
+themselves; for `.deb`/`.rpm` installs "Update now" opens the release page so you
+can download the new package. This check is the app's only network access.
+
 ## Your data
 
 All data is a single SQLite file, `monkeytype.db`, in the app config directory
@@ -84,6 +94,12 @@ builds Windows (NSIS, MSI), Linux (deb, rpm, AppImage) and macOS (arm64 and x64
 dmg) and attaches them to a **draft** GitHub release. The app version comes from
 `packages/desktop/package.json` (upstream's release version; desktop-only fixes
 bump the patch).
+
+Releases need the `TAURI_SIGNING_PRIVATE_KEY` and
+`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` repository secrets. CI passes
+`--config src-tauri/tauri.release.conf.json` to enable updater artifacts
+(signatures + `latest.json`); local builds don't need the key. The release is a
+draft: publish it for the updater to see it.
 
 ## Following upstream
 

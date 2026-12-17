@@ -158,6 +158,27 @@ Windows SmartScreen prompts.
 App version = upstream release version (e.g. `26.50.0`); desktop-only fixes
 bump the patch.
 
+### 6. Auto-update (added 2026-12-18, modelled on AvaDM)
+
+The one deliberate network feature: a Rust-side check of this fork's GitHub
+releases. The webview CSP is unchanged and no upstream file is touched.
+
+- `tauri-plugin-updater`, endpoint
+  `https://github.com/PureJoyMind/monkeytype-desktop/releases/latest/download/latest.json`
+  (published releases only: drafts and pre-releases are never offered).
+- Signed updates: public key in `tauri.conf.json`; private key + password
+  are the `TAURI_SIGNING_PRIVATE_KEY[_PASSWORD]` repo secrets (backup in the
+  maintainer's `~/.tauri/`). Updater artifacts are enabled only in CI
+  (`--config` override), so local builds don't need the key.
+- Flow (like AvaDM, minus settings UI): on every launch, a few seconds after
+  start, check in the background; failures are silent. If an update exists,
+  a native dialog offers **Update now** / **Later**. Update now downloads
+  (progress in the window title), installs, then asks to restart.
+- No tray icon or menu, and no toggle: it's a typing app that is opened when
+  needed, so the launch check is the whole UI (decided 2026-12-18).
+- Platforms: Windows (NSIS), macOS (.app) and Linux AppImage self-update.
+  deb/rpm installs are told to download the new package instead.
+
 ## Work packages
 
 | # | Scope | Owner | Depends on |

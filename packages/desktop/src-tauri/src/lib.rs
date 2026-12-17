@@ -3,6 +3,8 @@
 //! The window is created in `setup` (not from tauri.conf.json) so that a
 //! navigation guard and a new-window handler can be attached.
 
+mod updater;
+
 use tauri::{
     webview::{NewWindowResponse, WebviewWindowBuilder},
     Url, WebviewUrl,
@@ -40,6 +42,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_sql::Builder::default().build())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             let nav_handle = app.handle().clone();
             let win_handle = app.handle().clone();
@@ -65,6 +69,7 @@ pub fn run() {
                     NewWindowResponse::Deny
                 })
                 .build()?;
+            updater::spawn_launch_check(app.handle());
             Ok(())
         })
         .run(tauri::generate_context!())
