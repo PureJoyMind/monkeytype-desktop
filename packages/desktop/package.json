@@ -4,6 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev:frontend": "cd ../../frontend && vite --config ../packages/desktop/vite.config.desktop.ts",
+    "build:frontend": "cd ../../frontend && vite build --config ../packages/desktop/vite.config.desktop.ts --mode production",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "test": "vitest run",
     "ts-check": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

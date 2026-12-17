@@ -1,0 +1,41 @@
+{
+  "extends": "@monkeytype/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node"],
+    "moduleResolution": "Bundler",
+    "module": "ESNext",
+    "allowUmdGlobalAccess": true,
+    "target": "ES2022",
+    "noEmit": true,
+    "rootDirs": ["../../frontend/src/ts", "./tsstubs"],
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "paths": {
+      "@monkeytype/local-api": ["./tsstubs/local-api.d.ts"],
+      "@ts-rest/core": ["../../frontend/node_modules/@ts-rest/core"],
+      "@monkeytype/contracts": ["../contracts/src/index.ts"],
+      "@monkeytype/contracts/*": ["../contracts/src/*.ts"],
+      "@monkeytype/schemas": ["../schemas/src/index.ts"],
+      "@monkeytype/schemas/*": ["../schemas/src/*.ts"],
+      "@monkeytype/util/*": ["../util/src/*.ts"],
+      "virtual:language-hashes": [
+        "../../frontend/src/ts/types/virtual-language-hashes.d.ts"
+      ],
+      "virtual:env-config": [
+        "../../frontend/src/ts/types/virtual-env-config.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "tsstubs/**/*.d.ts",
+    "overlay/**/*.ts",
+    "overlay/**/*.tsx",
+    "../../frontend/src/ts/types/*.d.ts",
+    "src/**/*.ts",
+    "tsstubs/**/*.ts",
+    "vite-plugins/**/*.ts",
+    "vite.config.desktop.ts"
+  ],
+  "exclude": ["node_modules", "dist", "src-tauri"]
+}
