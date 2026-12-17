@@ -1,0 +1,23 @@
+{
+  "name": "@monkeytype/desktop",
+  "version": "26.50.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ts-check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@monkeytype/local-api": "workspace:*",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-opener": "2.7.3",
+    "@tauri-apps/plugin-sql": "2.7.0"
+  },
+  "devDependencies": {
+    "@monkeytype/typescript-config": "workspace:*",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "24.9.1",
+    "typescript": "7.0.2",
+    "vite": "8.0.5",
+    "vitest": "4.1.0"
+  }
+}

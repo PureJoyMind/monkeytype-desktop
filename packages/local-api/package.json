@@ -1,0 +1,32 @@
+{
+  "name": "@monkeytype/local-api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "ts-check": "tsc --noEmit",
+    "lint": "oxlint . --type-aware --type-check"
+  },
+  "dependencies": {
+    "@monkeytype/contracts": "workspace:*",
+    "@monkeytype/funbox": "workspace:*",
+    "@monkeytype/schemas": "workspace:*",
+    "@monkeytype/util": "workspace:*",
+    "@ts-rest/core": "3.52.1",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@monkeytype/typescript-config": "workspace:*",
+    "@types/node": "24.9.1",
+    "oxlint": "1.88.0",
+    "oxlint-tsgolint": "7.0.2004",
+    "typescript": "7.0.2",
+    "vitest": "4.1.0"
+  }
+}
