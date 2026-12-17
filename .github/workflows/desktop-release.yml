@@ -23,12 +23,14 @@ jobs:
             platform: windows-latest
             args: "--bundles nsis,msi --config src-tauri/tauri.release.conf.json"
             rust_targets: ""
-          # one universal build (Apple Silicon + Intel): a single dmg, and only
-          # one macOS runner, which are often capacity constrained
-          - name: macos-universal
-            platform: macos-latest
-            args: "--target universal-apple-darwin --bundles app,dmg --config src-tauri/tauri.release.conf.json"
-            rust_targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+          # macOS is paused (2026-12-18): hosted macOS runners were repeatedly
+          # unavailable. To re-enable, uncomment this entry.
+          # # one universal build (Apple Silicon + Intel): a single dmg, and only
+          # # one macOS runner, which are often capacity constrained
+          # - name: macos-universal
+          #   platform: macos-latest
+          #   args: "--target universal-apple-darwin --bundles app,dmg --config src-tauri/tauri.release.conf.json"
+          #   rust_targets: "aarch64-apple-darwin,x86_64-apple-darwin"
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.platform }}
     steps:

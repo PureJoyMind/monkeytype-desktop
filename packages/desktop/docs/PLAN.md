@@ -220,7 +220,11 @@ WP1–WP3 implemented by sub-agents and reviewed; WP4 integration done on Linux.
   CSP and creates/migrates `monkeytype.db` via tauri-plugin-sql.
 - Linux bundles built locally: deb 35 MB, rpm 35 MB, AppImage 132 MB.
   Clean release build ~6.5 min, incremental ~2 min.
-- Not yet verified: Windows/macOS builds (CI), the sync workflow on GitHub,
+- CI (2026-12-18): Linux and Windows release builds pass and publish signed
+  updater artifacts. macOS is **paused**: GitHub-hosted macOS runners were
+  never acquired (capacity); the universal entry is commented out in
+  `desktop-release.yml`.
+- Not yet verified: macOS builds, the sync workflow on GitHub,
   a typing session inside the native window.
 
 Known gaps: the version-history modal still calls the GitHub API on demand

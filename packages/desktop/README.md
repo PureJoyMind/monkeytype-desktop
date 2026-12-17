@@ -19,7 +19,7 @@ Download the latest build from the repository's Releases page:
 |---|---|
 | Windows | `.exe` (NSIS) or `.msi` |
 | Linux | `.deb`, `.rpm` or `.AppImage` |
-| macOS | `.dmg` (Apple Silicon `aarch64` or Intel `x64`) |
+| macOS | not published yet (builds paused; see Release) |
 
 Builds are **not code signed**, so the OS will warn on first launch:
 
@@ -90,8 +90,9 @@ Output is under `src-tauri/target/release/bundle/`.
 
 Push a tag named `desktop-v<version>` (for example `desktop-v26.50.0`) or run the
 "Desktop release" workflow manually. `.github/workflows/desktop-release.yml`
-builds Windows (NSIS, MSI), Linux (deb, rpm, AppImage) and macOS (one universal
-dmg for Apple Silicon and Intel) and attaches them to a **draft** GitHub release. The app version comes from
+builds Windows (NSIS, MSI) and Linux (deb, rpm, AppImage) and attaches them to a **draft** GitHub release. macOS (a universal dmg) is
+paused because hosted macOS runners were unavailable; uncomment its matrix
+entry in the workflow to bring it back. The app version comes from
 `packages/desktop/package.json` (upstream's release version; desktop-only fixes
 bump the patch).
 
