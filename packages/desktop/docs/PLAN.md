@@ -7,7 +7,7 @@ normal `git merge`.
 ## Goals
 
 1. Ship the upstream frontend as a native app (Tauri 2) for Windows
-   (NSIS + MSI), Linux (deb, rpm, AppImage) and macOS (dmg/app, arm64 + x64).
+   (NSIS + MSI), Linux (deb, rpm, AppImage) and macOS (universal dmg/app: Apple Silicon + Intel).
 2. **No network at all.** No Firebase, accounts, analytics, Sentry, ads,
    reCAPTCHA, PSAs, GitHub version checks or CDN assets. A single local
    profile that is always signed in. Enforced twice: code paths are replaced
@@ -151,7 +151,7 @@ deleteAllResults()
 `.github/workflows/desktop-release.yml` on `desktop-v*` tags (and manual):
 matrix with `tauri-apps/tauri-action` —
 `ubuntu-22.04` (deb, rpm, appimage), `windows-latest` (nsis, msi),
-`macos-latest` (`aarch64-apple-darwin`, `x86_64-apple-darwin`). Draft GitHub
+`macos-latest` (`universal-apple-darwin`). Draft GitHub
 release with all artifacts. Unsigned; README explains the macOS Gatekeeper /
 Windows SmartScreen prompts.
 

@@ -90,8 +90,8 @@ Output is under `src-tauri/target/release/bundle/`.
 
 Push a tag named `desktop-v<version>` (for example `desktop-v26.50.0`) or run the
 "Desktop release" workflow manually. `.github/workflows/desktop-release.yml`
-builds Windows (NSIS, MSI), Linux (deb, rpm, AppImage) and macOS (arm64 and x64
-dmg) and attaches them to a **draft** GitHub release. The app version comes from
+builds Windows (NSIS, MSI), Linux (deb, rpm, AppImage) and macOS (one universal
+dmg for Apple Silicon and Intel) and attaches them to a **draft** GitHub release. The app version comes from
 `packages/desktop/package.json` (upstream's release version; desktop-only fixes
 bump the patch).
 

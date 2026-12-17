@@ -23,14 +23,12 @@ jobs:
             platform: windows-latest
             args: "--bundles nsis,msi --config src-tauri/tauri.release.conf.json"
             rust_targets: ""
-          - name: macos-arm64
+          # one universal build (Apple Silicon + Intel): a single dmg, and only
+          # one macOS runner, which are often capacity constrained
+          - name: macos-universal
             platform: macos-latest
-            args: "--target aarch64-apple-darwin --bundles app,dmg --config src-tauri/tauri.release.conf.json"
-            rust_targets: "aarch64-apple-darwin"
-          - name: macos-x64
-            platform: macos-latest
-            args: "--target x86_64-apple-darwin --bundles app,dmg --config src-tauri/tauri.release.conf.json"
-            rust_targets: "x86_64-apple-darwin"
+            args: "--target universal-apple-darwin --bundles app,dmg --config src-tauri/tauri.release.conf.json"
+            rust_targets: "aarch64-apple-darwin,x86_64-apple-darwin"
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.platform }}
     steps:
