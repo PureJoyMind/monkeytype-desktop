@@ -1,0 +1,104 @@
+name: Desktop upstream sync
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Upstream ref/tag to merge (default: latest upstream v* tag)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: desktop
+          fetch-depth: 0
+          # Upstream merges usually touch .github/workflows/*; the default
+          # GITHUB_TOKEN may not push those. Set a SYNC_TOKEN secret (PAT with
+          # `repo` + `workflow` scopes) to allow it.
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Resolve target tag
+        id: target
+        env:
+          INPUT_REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/monkeytypegame/monkeytype.git
+          git fetch upstream --tags --force --no-recurse-submodules
+          ref="$INPUT_REF"
+          if [ -z "$ref" ]; then
+            ref="$(git tag --list 'v*' --sort=-v:refname | head -n1)"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$ref" HEAD 2>/dev/null; then
+            echo "already merged: $ref"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(gh pr list --head "sync/$ref" --state all --json number --jq '.[0].number')" ]; then
+            echo "PR for $ref already exists"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+        shell: bash
+
+      - name: Run sync script
+        if: steps.target.outputs.skip != 'true'
+        id: sync
+        run: |
+          set +e
+          packages/desktop/scripts/upstream-sync.sh "${{ steps.target.outputs.ref }}" 2>&1 | tee sync.log
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Push branch and open PR
+        if: steps.target.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.ref }}
+          CODE: ${{ steps.sync.outputs.code }}
+        run: |
+          # Exit codes: 0 clean, 1 conflicts remain, 2 checks failed, other = script error.
+          if ! git rev-parse --verify "sync/$TAG" >/dev/null 2>&1 || [ "$CODE" -gt 3 ]; then
+            echo "sync script failed before creating a branch"; tail -n 50 sync.log; exit 1
+          fi
+          git push origin "sync/$TAG"
+          {
+            echo "Automated merge of upstream \`$TAG\` into \`desktop\`."
+            echo
+            if [ "$CODE" != "0" ]; then
+              echo "**Needs attention** (script exit code $CODE: 1 = merge conflicts, 2 = checks failed)."
+              echo
+            fi
+            echo '<details><summary>Sync log (conflicts, checks, upstream drift report)</summary>'
+            echo
+            echo '```'
+            tail -c 50000 sync.log
+            echo '```'
+            echo '</details>'
+          } > pr-body.md
+          args=(--base desktop --head "sync/$TAG" --title "chore: sync upstream $TAG" --body-file pr-body.md)
+          if [ "$CODE" != "0" ]; then args+=(--draft); fi
+          gh pr create "${args[@]}"

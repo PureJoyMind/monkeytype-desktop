@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Monkeytype Desktop",
+  "version": "../package.json",
+  "identifier": "io.github.purejoymind.monkeytype-desktop",
+  "build": {
+    "beforeDevCommand": {
+      "script": "npm run dev:frontend",
+      "cwd": ".."
+    },
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": {
+      "script": "npm run build:frontend",
+      "cwd": ".."
+    },
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
+      "devCsp": "default-src 'self' http://localhost:3000; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' http://localhost:3000 ws://localhost:3000 ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "appimage", "nsis", "msi", "dmg", "app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Utility",
+    "shortDescription": "Unofficial offline build of Monkeytype",
+    "longDescription": "Monkeytype Desktop is an unofficial, fully offline build of the Monkeytype typing test. Results, personal bests and settings are stored locally in SQLite. Licensed under GPL-3.0.",
+    "license": "GPL-3.0-only",
+    "copyright": "Copyright (C) Monkeytype contributors. Licensed under GPL-3.0.",
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    },
+    "linux": {
+      "deb": {
+        "section": "utils"
+      },
+      "rpm": {
+        "release": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - "desktop-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux
+            platform: ubuntu-22.04
+            args: "--bundles deb,rpm,appimage"
+            rust_targets: ""
+          - name: windows
+            platform: windows-latest
+            args: "--bundles nsis,msi"
+            rust_targets: ""
+          - name: macos-arm64
+            platform: macos-latest
+            args: "--target aarch64-apple-darwin --bundles app,dmg"
+            rust_targets: "aarch64-apple-darwin"
+          - name: macos-x64
+            platform: macos-latest
+            args: "--target x86_64-apple-darwin --bundles app,dmg"
+            rust_targets: "x86_64-apple-darwin"
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev libappindicator3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libssl-dev libxdo-dev patchelf rpm file
+
+      - uses: pnpm/action-setup@v4 # version is read from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: packages/desktop/src-tauri
+          key: ${{ matrix.name }}
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: packages/desktop
+          tauriScript: pnpm tauri
+          args: ${{ matrix.args }}
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || format('desktop-manual-{0}', github.run_number) }}
+          releaseName: "Monkeytype Desktop __VERSION__"
+          releaseBody: |
+            Unofficial, fully offline desktop build of Monkeytype.
+
+            These builds are **not code signed**. On Windows, SmartScreen may warn
+            ("More info" then "Run anyway"). On macOS, Gatekeeper will block the
+            first launch (right-click the app, choose Open; or run
+            `xattr -dr com.apple.quarantine "/Applications/Monkeytype Desktop.app"`).
+          releaseDraft: true
+          prerelease: false

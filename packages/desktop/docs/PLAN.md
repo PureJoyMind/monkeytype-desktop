@@ -178,6 +178,31 @@ bump the patch.
   PB/XP/streak update, data survives a restart.
 - `git diff v26.50.0 -- frontend backend packages/{contracts,schemas,funbox,util}` is empty.
 
+## Status (2026-12-18)
+
+WP1–WP3 implemented by sub-agents and reviewed; WP4 integration done on Linux.
+
+- `@monkeytype/local-api`: 89 tests (memory + SQLite stores), every route
+  handled (compile-time enforced), core responses validated against contract
+  schemas. Imports upstream `pb.ts` / `validation.ts` directly, so its
+  tsconfig uses `noImplicitAny: false` like `backend/`.
+- Overlay: 11 modules replaced (table above + `cookies.ts`); the build emits
+  a self-unregistering `sw.js` so upstream's service worker registration is
+  harmless. `packages/desktop` type-checks against `tsstubs/local-api.d.ts`;
+  `packages/local-api/__tests__/desktop-stub.typecheck.ts` fails `tsc` if the
+  stub drifts from the real package.
+- Verified: desktop build has no Firebase/Sentry/ads chunks; headless Chrome
+  run of the build makes zero external requests, completes a test, saves it
+  (PB, XP, stats shown on /account); the Tauri release binary boots under the
+  CSP and creates/migrates `monkeytype.db` via tauri-plugin-sql.
+- Linux bundles built locally: deb 35 MB, rpm 35 MB, AppImage 132 MB.
+  Clean release build ~6.5 min, incremental ~2 min.
+- Not yet verified: Windows/macOS builds (CI), the sync workflow on GitHub,
+  a typing session inside the native window.
+
+Known gaps: the version-history modal still calls the GitHub API on demand
+(blocked by the CSP → error toast); the merch banner link remains.
+
 ## Open questions / follow-ups
 
 - Local profile switcher (multiple people on one machine).
