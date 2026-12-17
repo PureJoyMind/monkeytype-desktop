@@ -34,9 +34,9 @@ A few seconds after every launch the app checks this repository's latest
 published GitHub release (`latest.json`) in the background. Failures and "no
 update" are silent. If a newer version exists, a dialog offers **Update now** or
 **Later**; updating downloads the signed installer (progress in the window
-title) and asks whether to restart. Windows, macOS and AppImage installs update
-themselves; for `.deb`/`.rpm` installs "Update now" opens the release page so you
-can download the new package. This check is the app's only network access.
+title) and asks whether to restart. Every format updates in place: Windows,
+macOS and AppImage directly; `.deb`/`.rpm` installs ask for your password (via
+pkexec) to install the new package. This check is the app's only network access.
 
 ## Your data
 

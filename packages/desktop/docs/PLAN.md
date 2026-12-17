@@ -176,8 +176,10 @@ releases. The webview CSP is unchanged and no upstream file is touched.
   (progress in the window title), installs, then asks to restart.
 - No tray icon or menu, and no toggle: it's a typing app that is opened when
   needed, so the launch check is the whole UI (decided 2026-12-18).
-- Platforms: Windows (NSIS), macOS (.app) and Linux AppImage self-update.
-  deb/rpm installs are told to download the new package instead.
+- Platforms: all formats self-update. Windows (NSIS), macOS (.app) and the
+  AppImage directly; deb/rpm through the plugin's `dpkg -i` / `rpm -U` via
+  pkexec (admin prompt). `latest.json` carries `linux-x86_64-deb`/`-rpm`
+  entries, so packages never get the AppImage.
 
 ## Work packages
 

@@ -7,18 +7,11 @@ use std::{
 
 use tauri::{AppHandle, Manager};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
-use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_updater::UpdaterExt;
 
-const RELEASES_URL: &str = "https://github.com/PureJoyMind/monkeytype-desktop/releases/latest";
 const APP_TITLE: &str = "Monkeytype Desktop";
 
 static CHECKING: AtomicBool = AtomicBool::new(false);
-
-/// deb/rpm installs (Linux without `APPIMAGE`) are pointed at the release page.
-fn is_linux_package_install() -> bool {
-    cfg!(target_os = "linux") && std::env::var_os("APPIMAGE").is_none()
-}
 
 /// Background check shortly after launch.
 pub fn spawn_launch_check(app: &AppHandle) {
@@ -74,17 +67,8 @@ async fn run(app: &AppHandle) {
     if !accepted {
         return;
     }
-    if is_linux_package_install() {
-        notice(
-            app,
-            MessageDialogKind::Info,
-            "Update available",
-            "This copy was installed from a deb/rpm package and cannot update itself. The release page will open in your browser; download the new package there.",
-        )
-        .await;
-        let _ = app.opener().open_url(RELEASES_URL, None::<&str>);
-        return;
-    }
+    // deb/rpm installs update in place too: the plugin installs the package
+    // with dpkg/rpm through pkexec (an admin password prompt)
 
     let main = app.get_webview_window("main");
     let set_title = |t: &str| {
